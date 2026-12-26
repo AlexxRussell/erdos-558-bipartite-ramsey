@@ -1,0 +1,214 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,left=26mm,right=26mm,top=27mm,bottom=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\definecolor{ink}{HTML}{174D62}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={Second-Order Upper Bounds and Norm-Color Obstructions for Multicolor K_{3,t} Ramsey Numbers},
+  pdfauthor={Alexander J. D. Russell}]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\F}{\mathbb{F}}
+
+\setlength{\parindent}{1.25em}
+\raggedbottom
+
+\title[Multicolor $K_{3,t}$ Ramsey Numbers and Norm Obstructions]{Second-Order Upper Bounds and Norm-Color Obstructions for Multicolor $K_{3,t}$ Ramsey Numbers}
+\author{Alexander J. D. Russell}
+\thanks{ORCID \href{https://orcid.org/0009-0005-1759-4460}{0009-0005-1759-4460}. Contact: \texttt{140752247+AlexxRussell@users.noreply.github.com}.}
+\date{26 December 2026}
+\subjclass[2020]{05C55, 05C35, 11T24}
+\keywords{Multicolor Ramsey numbers, Zarankiewicz problem, projective norm graphs, Erd\H{o}s Problem \#558, Lean 4}
+
+\begin{document}
+
+\begin{abstract}
+Let $R_k(G)$ denote the minimum positive integer $m$ such that every $k$-edge-coloring of the complete graph $K_m$ contains a monochromatic (not necessarily induced) copy of $G$. For $s = 3$ and $t \ge 3$ in Erd\H{o}s Problem \#558, set $a := t - 2 \ge 1$. F\"uredi (1996) and Nikiforov (2010) proved $\ex(n, K_{3,t}) \le \frac{1}{2}a^{1/3}n^{5/3} + n^{4/3} + O_a(n)$ (with $3/2$ in place of $1$ in F\"uredi 1996), yielding $R_k(K_{3,t}) \le ak^3 + 6a^{1/3}k^2 + O_a(k)$, while Alon, R\'onyai, and Szab\'o (1999) proved $R_k(K_{3,3}) = (1 + o(1))k^3$ and $R_k(K_{3, 2d^2 + 1}) \ge (d^2 - o(1))k^3$ via projective norm graphs. For $4 \le t \le 8$, the leading constant of $R_k(K_{3,t})/k^3$ remains open in $[1, t - 2]$.
+
+We prove four results for the $s = 3$ family:
+\begin{enumerate}
+\item \textbf{Explicit finite upper bound (Theorem~\ref{thm:k3t-explicit}; verified in unmodified Lean~4.33.1).} For every integer $t \ge 3$ ($a = t - 2 \ge 1$) and every integer $k \ge 2$, with $K := ak + 3$ and $\rho := \frac{1}{2}(K + \sqrt{K^2 - 4(a + 2)})$,
+\[
+  R_k(K_{3,t}) \le 2 + \lfloor k^2 \rho + k \rfloor = ak^3 + 3k^2 - \frac{2k}{a} + O_a(1).
+\]
+In particular, $R_k(K_{3,t}) \le ak^3 + 3k^2 + 1$ for all $t \ge 3, k \ge 2$ and $R_k(K_{3,3}) \le k^3 + 3k^2$ for all $k \ge 3$ (yielding $R_3(K_{3,3}) \le 54$, $R_4(K_{3,3}) \le 110$, $R_5(K_{3,3}) \le 197$), replacing the $6a^{1/3}k^2$ second-order term of Nikiforov (2010) by $3k^2$ independent of $a$.
+\item \textbf{Extremal Zarankiewicz corollary (Corollary~\ref{cor:zarankiewicz}).} For every fixed $a = t - 2 \ge 1$ and $m = n - 1$,
+\[
+  \frac{2\ex(n, K_{3,t})}{n} \le a^{1/3} m^{2/3} + a^{-1/3} m^{1/3} - \frac{2}{3a} + O_a(m^{-1/3}),
+\]
+cutting the $n^{4/3}$ coefficient of Nikiforov (2010) by a factor of $2a^{1/3}$ (halving it at $K_{3,3}$). The same bound holds for the balanced bipartite host $K_{n,n}$ when both orientations of $K_{3,t}$ are forbidden.
+\item \textbf{Strict extra linear saving (Theorem~\ref{thm:linear-saving}).} For every fixed $a = t - 2 \ge 1$, there exists $\epsilon_a > 0$ such that for all sufficiently large $k$,
+\[
+  R_k(K_{3,t}) \le ak^3 + 3k^2 - \left(\frac{2}{a} + \epsilon_a\right)k.
+\]
+\item \textbf{Norm-color merging and quotient vertex-deletion obstructions (Theorems~\ref{thm:merger} and \ref{thm:quotient}).} Merging any two distinct nonzero colors of the Alon--R\'onyai--Szab\'o projective norm coloring over $\F_q$ on any fixed-density label sets forces a monochromatic $K_{3,8}$ with $11$ distinct centers for all large prime powers $q$ (odd and even characteristic). Moreover, any $K_{3,8}$-free vertex restriction of a nontrivial quotient norm coloring satisfies $\sum_X \min(|L_X|, |L_{-X}|) = o(q^2(q - 1))$ (density $o(1)$ in characteristic $2$, and at most $1/2 + o(1)$ in odd characteristic). We also record an exact integer moment relaxation at coefficient $3$ and verified small-$k$ projective norm lower bounds for $R_k(K_{3,3})$.
+\end{enumerate}
+\end{abstract}
+
+\maketitle
+
+\section{Introduction, Prior Art, and Scope}
+
+Fix $a := t - 2 \ge 1$. For $K_{3,t}$, F\"uredi \cite{Furedi1996} proved the Zarankiewicz upper bound $z(n, n; 3, t) \le a^{1/3} n^{5/3} + 3n^{4/3} + O_a(n)$, which Nikiforov \cite{Nikiforov2010} sharpened to $2\ex(n, K_{3,t}) \le a^{1/3}n^{5/3} + 2n^{4/3} + O_a(n)$ (reproduced in F\"uredi and Simonovits \cite[eq.~(3.11)]{FurediSimonovits2013}; note that eq.~(3.12) of that survey prints $\frac{1}{2}n^{4/3}$ where halving eq.~(3.11) yields $n^{4/3}$). Substituting Nikiforov's bound into $2k\ex(n, K_{3,t}) \ge n(n - 1)$ gives $R_k(K_{3,t}) \le ak^3 + 6a^{1/3}k^2 + O_a(k)$. For $s \ge 4$ and $t \ge s + 2$, Quintero \cite{Quintero2026} reduced the leading constant below F\"uredi's $(t - s + 1)^{1/s}$, while proving (Proposition~9) that degree-$2$ Charlier tests hit an exact two-point obstruction at $s = 3$.
+
+On the lower-bound side, Alon, R\'onyai, and Szab\'o \cite{ARS1999} constructed projective norm graphs $\mathrm{PN}(q, 3)$ on $\F_{q^2} \times \F_q^*$ giving $R_k(K_{3,3}) = (1 + o(1))k^3$, and quotient norm graphs $H_d(q, 3)$ giving density $d^{2/3}$ for $t \ge 2d^2 + 1$ (starting at $t = 9$). Tang and Zhao \cite{TangZhao2026} determined the asymptotic tripartite Ramsey number for $K_{3,3}$ in $K_{n,n,n}$.
+
+\paragraph{\textbf{Scope.}} The leading constants $\lim_{k\to\infty} R_k(K_{3,t})/k^3 \in [1, t - 2]$ for $4 \le t \le 8$, pushing the $k^2$ coefficient of $R_k(K_{3,3})$ strictly below $3$, and making $\epsilon_a$ in Theorem~\ref{thm:linear-saving} effective remain open.
+
+\section{Variance-Canceling Rooted Cubic Majorant}
+
+\begin{theorem}[Explicit finite bound; verified in Lean~4.33.1]\label{thm:k3t-explicit}
+Let $t \ge 3$ ($a = t - 2 \ge 1$) and $k \ge 2$ be integers. Put $K := ak + 3$, $P(z) := z^2 - Kz + a + 2$, and $\rho := \frac{1}{2}(K + \sqrt{K^2 - 4(a + 2)})$. Then
+\[
+  R_k(K_{3,t}) \le B(t, k) := 2 + \lfloor k^2 \rho + k \rfloor = ak^3 + 3k^2 - \frac{2k}{a} + O_a(1).
+\]
+In particular, $R_k(K_{3,t}) \le ak^3 + 3k^2 + 1$ for all $t \ge 3, k \ge 2$, and $R_k(K_{3,3}) \le k^3 + 3k^2$ for all $k \ge 3$.
+\end{theorem}
+
+\begin{proof}
+Assume an avoiding $k$-coloring of $K_{m+1}$ with $m > k^2 \rho + k$. In each color, let $d_i$ be the degree of vertex $i$ and $c_{ij} := |N(i) \cap N(j)|$ for $j \neq i$. Set $f(z) := z^3 - z$. Counting ordered triples of distinct vertices inside $N(i)$ together with a second common neighbor $j \neq i$ yields
+\begin{equation}\label{eq:triple-count}
+  \sum_{j \neq i} f(c_{ij} - 1) \le a f(d_i - 1),
+\end{equation}
+since every triple in $N(i)$ already shares common neighbor $i$ and can share at most $t - 2 = a$ additional common neighbors.
+
+Put $D := m/k$, $X := D - 1$, $r := X/k$, $y := r - 1$, $R := a/m$, and $C := X^2/m$. Since $P(ak + 2) = -a(k - 1) < 0$, we have $r > \rho > ak + 2 \ge 4$, hence $y > 3$ and $C = r - r/(kr + 1) > y$. Direct expansion gives
+\begin{equation}\label{eq:delta-pos}
+  m f(y) - a f(X) = DX\,P(r) > 0, \qquad \Delta := f(y) - R f(X) > 0.
+\end{equation}
+Set $E := y - RX \in (0, y]$, $B := 2E/(3y^2 - 1) \in (0, y/13]$, and $h(w) := yw + B(1 - w) + C(w - 1)^2$. Then $h(w) \ge 3y/4 > 1$ for $w \in [0, 1]$ and $h(w) \ge y > 1$ for $w \ge 1$. Writing $v := h(w) - yw$, the polynomial identity
+\[
+  f(h(w)) - R f(Xw) = w^3 \Delta + (w - 1)^2\bigl[C(3y^2 w^2 - 1) - (E + B)w - B\bigr] + v^2(2yw + h(w))
+\]
+proves $f(h(w)) > R f(Xw)$ for all $w \ge 0$: for $w \ge 1/2$ the bracket divided by $C$ is at least $27w^2 - 1 - 14w/13 - 1/13 > 0$ (and at $w = 1$ strictness comes from $\Delta > 0$); for $0 \le w \le 1/2$, $v \ge C(w - 1)^2$ and $C > y > 3$ give $v^2(2yw + h) \ge C(w - 1)^2(3Cy/16) \ge C(w - 1)^2(27/16)$, leaving coefficient at least $27/16 - 21/13 = 15/208 > 0$. (In the Lean~4.33.1 proof, the $w \le 1/2$ branch is shortened further via $R f(Xw) \le R f(X/2) \le R f(X)/8 < f(y)/8 < f(3y/4) \le f(h)$, covering isolated vertices simultaneously.)
+
+At $w_i := (d_i - 1)/X$, the tangent remainder $f(z) - f(h) - f'(h)(z - h) = (z - h)^2(z + 2h) \ge 0$ (for $z = c_{ij} - 1 \ge -1$ and $h > 1$) combined with \eqref{eq:triple-count} and $f'(h) > 0$ forces
+\begin{equation}\label{eq:tangent-sum}
+  \sum_{j \neq i} c_{ij} < m\bigl(1 + h(w_i)\bigr) = D(D - 1) + \frac{m(y - B)}{X}(d_i - D) + (d_i - D)^2.
+\end{equation}
+Summing \eqref{eq:tangent-sum} over all $k$ colors and all $m + 1$ vertices gives $\sum_{c, i} d_{c, i}(d_{c, i} - 1)$ on the left, while on the right the linear deviations sum to zero at every vertex ($\sum_c (d_{c, i} - D) = 0$) and the variance terms match identically, contradicting strict inequality. Because $\rho = K - (a + 2)/\rho$, expanding $k^2 \rho + k$ yields $ak^3 + 3k^2 - 2k/a + O_a(1)$ (specifically $B(t, k) - (ak^3 + 3k^2 - 2k/a) \in (1, 11)$, $B(t, k) \le ak^3 + 3k^2 + 1$, and $B(3, k) \le k^3 + 3k^2$ for $k \ge 3$).
+\end{proof}
+
+\begin{corollary}[Extremal Zarankiewicz sharpening]\label{cor:zarankiewicz}
+For fixed $a = t - 2 \ge 1$ and $m = n - 1$, as $n \to \infty$,
+\begin{equation}\label{eq:zarankiewicz}
+  \frac{2\ex(n, K_{3,t})}{n} \le a^{1/3} m^{2/3} + a^{-1/3} m^{1/3} - \frac{2}{3a} + O_a(m^{-1/3}).
+\end{equation}
+The same bound holds for a balanced bipartite host $K_{n,n}$ forbidding both orientations of $K_{3,t}$.
+\end{corollary}
+
+\begin{proof}
+In any nonempty $K_{3,t}$-free graph on $n = m + 1$ vertices with average degree $D$, set real $k := m/D$. By the elementary triple count $n\binom{D}{3} \le (t - 1)\binom{n}{3}$, $D = O_a(n^{2/3})$, so $k \to \infty$ (in particular $k \ge 2$ eventually). Theorem~\ref{thm:k3t-explicit} never uses integrality of $k$ and uses only $\sum_i (d_i - D) = 0$, giving $m \le k^2 \rho(k) + k$. Inverting $m = ak_0^3 + 3k_0^2 - 2k_0/a + O_a(1)$ with $x := (m/a)^{1/3} = k_0 + 1/a - 5/(3a^2 k_0) + O_a(k_0^{-2})$ gives $D \le m/k_0 = ax^2 + x - 2/(3a) + O_a(1/x)$. In $K_{n,n}$, anchoring \eqref{eq:triple-count} on the side of smaller degree variance gives $\sum_B d(d - 1) \ge \sum_A d(d - 1)$, yielding the same contradiction.
+\end{proof}
+
+For $K_{3,3}$ ($a = 1$) at $k = 2, 3, \dots, 12$, Theorem~\ref{thm:k3t-explicit} yields explicit upper bounds
+\[
+  21,\; 54,\; 110,\; 197,\; 319,\; 483,\; 696,\; 962,\; 1288,\; 1680,\; 2144.
+\]
+
+\section{Strict Extra Linear Saving via Neighborhood Pair-Shortfall Variance}
+
+\begin{theorem}\label{thm:linear-saving}
+For every fixed integer $a = t - 2 \ge 1$, there exists $\epsilon_a > 0$ such that for all sufficiently large $k$,
+\[
+  R_k(K_{3,t}) \le ak^3 + 3k^2 - \left(\frac{2}{a} + \epsilon_a\right)k.
+\]
+\end{theorem}
+
+\begin{proof}
+Suppose otherwise; combining with Theorem~\ref{thm:k3t-explicit} gives a sequence of avoiding colorings on $n = m + 1$ vertices with $m = ak^3 + 3k^2 - 2k/a + o(k)$. Pass to a densest color (average degree $\ge D = m/k$) and set $e_i := d_i - D$. Replacing $C$ by $C' := X^2/(2m)$ in Theorem~\ref{thm:k3t-explicit} (note $\Delta = o(k)$ may have either sign, and only $|\Delta|w^3$ enters) retains $f(h(w)) - Rf(Xw) \ge w^3\Delta$ for $y \ge 12$, yielding
+\[
+  \sum_{j \neq i} c_{ij} + \frac{1}{4h_i}\sum_{j \neq i}(c_{ij} - 1 - h_i)^2 \le D(D - 1) + L e_i + \frac{e_i^2}{2} + o(k^2), \qquad L := \frac{m(y - B)}{X}.
+\]
+Averaging over $i$ gives $\E_i e_i = o(1)$ and $\E_i e_i^2 = o(k^2)$, whence $o(k)$ vertices have $d_i < D/2$, $\max_{x \neq y} c_{xy} = O(k)$ (via $\sum_{i \in S_{xy}}(d_i - 2) \le (a + 1)(n - 2)$), $\max_i d_i = O(k^2)$ (hence $|e_i| = O(k^2)$), $1 + h_i - K = O((1 + |e_i|)/k)$, and $\sigma := \E_{xy}(c_{xy} - K)^2 = o(1)$.
+
+For any set $F_0$ of ordered distinct pairs of density $s = |F_0|/n^2$, define $T_i := k^{-4}|F_0 \cap N(i)^2|$. Let $M$ be the incidence matrix of vertices against ordered pairs inside their neighborhoods. Since $(MM^T)_{ii} = d_i(d_i - 1) = O(k^4)$ and $(MM^T)_{ij} = c_{ij}(c_{ij} - 1)$ off the diagonal, $\|MM^T - K(K - 1)J\|_{\mathrm{op}} = O(k^4) + O(kn\sqrt{\sigma}) = O(k^4)$, so orthogonal projection $\Pi := I - J/n$ gives $\|\Pi M\|_{\mathrm{op}} = O(k^2)$ and hence
+\begin{equation}\label{eq:op-bound}
+  \E_i T_i = O(s), \qquad \|T\|_2 = O\bigl(s + \sqrt{s/k}\bigr).
+\end{equation}
+
+Put $p_{xy} := (c_{xy} - K)_+$, $b_{xy} := (K - c_{xy})_+$, $P_+ := \E_{xy} p_{xy}$, and $B_- := \E_{xy} b_{xy}$. Degree counting gives $B_- - P_+ = (a + 2)/(ak) + o(1/k)$. For $i \in S_{xy} := N(x) \cap N(y)$, define $g_i(x, y) := \sum_{w \in S_{xy} \setminus \{i\}} b_{iw}$. Counting $z \in N(i) \setminus \{x, y\}$ against $w \in S_{xy} \setminus \{i\}$ gives $\sum_{w \in S_{xy}\setminus\{i\}}(c_{iw} - 2) \le a(d_i - 2)$, hence
+\begin{equation}\label{eq:shortfall}
+  g_i(x, y) + a e_i \ge (K - 2)(c_{xy} - K) + b_0, \qquad b_0 := (K - 1)(K - 2) - a(D - 2) = 2a + 4 + o(1).
+\end{equation}
+With $\beta_i := n^{-1}\sum_w b_{iw}$ and $s_i := n^{-1}\sum_w b_{iw}^2$, squaring $g_i$ and summing over ordered distinct $x, y \in N(i)$ gives $\sum_{x, y} g_i(x, y)^2 \le K^2 n s_i + a(a + 1) n^2 \beta_i^2$. Applying \eqref{eq:op-bound} to $F_0 := \{c_{xy} > K\}$ (density $\le P_+$), summing \eqref{eq:shortfall} over $F_0$, and applying Cauchy--Schwarz at each $i$ followed by H\"older's inequality with exponents $(4, 4/3)$ and $\|\beta\|_{4/3} \le B_-^{1/2}\|\beta\|_2^{1/2} \le B_-^{1/2}\sigma^{1/4}$ gives $P_+ = o(P_+ + 1/k)$, hence $P_+ = o(1/k)$ and $B_- = (a + 2)/(ak) + o(1/k)$.
+
+Finally, sum \eqref{eq:shortfall} over the $n(n - 1) - O(n^2/k)$ ordered distinct pairs with $c_{xy} \ge K$ and over $i \in S_{xy}$. The right-hand side is at least $(2a + 4 - o(1)) K n^2$. On the left-hand side, $\sum_{i \neq w} b_{iw} c_{iw}(c_{iw} - 1) \le K^2 n^2 B_- = (a + 2 + o(1)) K n^2$, while the degree term $a\sum_i e_i d_i(d_i - 1)$ and the omitted-pair correction (bounded via \eqref{eq:op-bound} at $s = O(1/k)$) are both $o(nk^4) = o(Kn^2)$. This gives $2a + 4 \le a + 2 + o(1)$, a contradiction.
+\end{proof}
+
+\begin{remark}[Moment barrier at coefficient $3$]
+For every $a \ge 1$ and large $k$ divisible by $b = 6a(a + 1)$, an explicit translation-invariant integer degree/codegree/triple-moment relaxation exists at $n = ak^3 + 3k^2 - bk + 1$ satisfying \eqref{eq:triple-count}, regular degrees, and both global triple factorial moments, showing why pushing the $k^2$ coefficient below $3$ requires local neighborhood coupling beyond aggregate moment counts.
+\end{remark}
+
+\section{Projective Norm Color Obstructions and Small-$k$ Lower Bounds}
+
+Let $q$ be a prime power, $F = \F_q$, $G = F^*$, $E = \F_{q^2}$, and $N : E \to F$ the norm.
+
+\begin{theorem}[Uniform two-color merger obstruction]\label{thm:merger}
+Fix $\delta \in (0, 1]$ and subsets $L, M \subseteq G$ with $|L|, |M| \ge \delta(q - 1)$. For any distinct $\alpha, \beta \in G$ and all sufficiently large $q$ depending only on $\delta$, there exist three left vertices $(X_i, a_i) \in E \times L$ and eight right vertices $(Y_j, b_j) \in E \times M$ with all $11$ first coordinates distinct such that $N(X_i + Y_j)/(a_i b_j) \in \{\alpha, \beta\}$ for all $i, j$.
+\end{theorem}
+
+\begin{proof}[Proof overview]
+Setting left centers $0, 1, r$ before scaling by $u \in E^*$ reduces the common-neighbor system for $(e, j) \in \{1, \beta/\alpha\}^2$ to $T = r(r - 1)/Z_{ej}$ and four simultaneous quadratic nonsquare tests $P_{ej}(r, W)$ in odd characteristic (and four simultaneous Artin--Schreier trace-one rational functions in characteristic $2$). Because $Y$ recovers $T = N(Y)/a_1$ and then $e = N(Y + 1)/(a_2 T)$ and $j = N(Y + r)/(a_3 T)$ uniquely, all $8$ right centers are distinct and lie outside $F$. Characteristic-free hyperplane Cauchy--Schwarz counts on reciprocal labels ($|S|^4/q$) and Chebyshev variance on $r$ ($\le 3q$) pair with Weil's character-sum bound (odd $q$) and Hasse--Weil with Artin--Schreier genus $d - 1$ (even $q$) to produce $\gg_\delta q^5$ valid tuples.
+\end{proof}
+
+\begin{theorem}[Quotient vertex-deletion obstruction]\label{thm:quotient}
+Let $H \le G$ be a nontrivial subgroup and retain arbitrary coset-union label sets $L_X \subseteq G$ at each center $X \in E$ in the quotient norm coloring. If at least $\delta q^2$ centers satisfy $|L_X|, |L_{-X}| \ge \delta(q - 1)$ for fixed $\delta > 0$, then for all sufficiently large $q$ the restricted ratio coloring contains a monochromatic $K_{3,8}$. By diagonalization over $\delta > 0$, every $K_{3,8}$-free vertex restriction satisfies $\sum_X \min(|L_X|, |L_{-X}|) = o(q^2(q - 1))$ (hence density $o(1)$ in characteristic $2$ and at most $1/2 + o(1)$ in odd characteristic).
+\end{theorem}
+
+\begin{proof}[Proof overview]
+Pigeonhole over the at most $q^5$ tuples of Theorem~\ref{thm:merger} (with $\alpha = 1, \beta = h \in H \setminus \{1\}$) yields one tuple valid at a set $B \subseteq E$ of size $\gg_\delta q^2$. Random linear projections combined with the finite density Hales--Jewett theorem and pigeonhole over the boundedly many combinatorial lines yield $\gg_\delta q^4$ affine pairs $(b', u)$ sending all $11$ points $X_i, -Y_j$ into $B$; avoiding $u = 0$ and the at most $24$ cross coincidences produces the monochromatic $K_{3,8}$ in coset $N(u)\lambda r(r - 1)H$.
+\end{proof}
+
+\begin{remark}[Explicit small-$k$ controls and lower bounds]
+At $q = 37$ with only $5$ label classes modulo sign, an explicit witness gives $8$ common neighbors in color $10$ modulo sign. Alongside these obstructions, explicit circulant $2$-splits of the zero-norm fibers in $\mathrm{PN}(q, 3)$ give verified $K_{3,3}$-free colorings establishing
+\[
+  R_4(K_{3,3}) \ge 49,\quad R_6(K_{3,3}) \ge 101,\quad R_8(K_{3,3}) \ge 295,\quad R_9(K_{3,3}) \ge 449,\quad R_{10}(K_{3,3}) \ge 649
+\]
+(against Theorem~\ref{thm:k3t-explicit} upper bounds $110, 319, 696, 962, 1288$).
+\end{remark}
+
+\section{Formal Verification Summary}
+
+Theorem~\ref{thm:k3t-explicit} has been independently verified from scratch in unmodified stock Lean~4.33.1 (\texttt{lean\_k3t/}, 7 modules, 658 lines, zero warnings with \texttt{-DwarningAsError=true}, zero \texttt{set\_option}, zero banned tokens, verbatim match against the upstream \texttt{FormalConjectures/ErdosProblems/\allowbreak 558.lean} \texttt{IsLeast} predicate at $s = 3$, zero-\texttt{.olean} clean-room rebuild plus independent raw coloring and concrete-value referee module \texttt{RefereeK3tCheck.lean}, per-module \texttt{leanchecker} and transitive \texttt{leanchecker --fresh MainK3t} exit $0$ in $290.68$\,s, peak RSS $1.83$\,GB, and $34/34$ audited theorems strictly within \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}).
+
+\section*{Acknowledgements and Use of Automated Tools}
+The author directed the problem formulation, proof strategy, literature checks, and verification pipeline and takes full responsibility for all mathematical arguments, formal statements, citations, and conclusions. Automated tools, including language models, were used to assist with proof search, algebraic and finite-field verification, drafting, and Lean~4 formalization. No step of Theorem~\ref{thm:k3t-explicit} relies on trusting AI-generated text, as the proof is independently verified from scratch by the unmodified Lean~4.33.1 kernel using only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+
+\begin{thebibliography}{9}
+\bibitem{ARS1999}
+N.~Alon, L.~R\'onyai, and T.~Szab\'o, Norm-graphs: variations and applications, \emph{J. Combin. Theory Ser. B} \textbf{76} (1999), no.~2, 280--290.
+
+\bibitem{Erdos1981}
+P.~Erd\H{o}s, Some new problems and results in graph theory and other branches of combinatorial mathematics, \emph{Combinatorics and Graph Theory (Calcutta, 1980)}, Lecture Notes in Math. \textbf{885}, Springer, 1981, pp.~9--17.
+
+\bibitem{Furedi1996}
+Z.~F\"uredi, An upper bound on Zarankiewicz' problem, \emph{Combin. Probab. Comput.} \textbf{5} (1996), no.~1, 29--33.
+
+\bibitem{FurediSimonovits2013}
+Z.~F\"uredi and M.~Simonovits, The history of degenerate (bipartite) extremal graph problems, in \emph{Erd\H{o}s Centennial}, Bolyai Soc. Math. Stud. \textbf{25}, Springer, 2013, pp.~169--264.
+
+\bibitem{HM1991}
+H.~Harborth and I.~Mengersen, Complete bipartite Ramsey numbers, \emph{Graphs and Combinatorics} (1991).
+
+\bibitem{Nikiforov2010}
+V.~Nikiforov, A contribution to the Zarankiewicz problem, \emph{Linear Algebra Appl.} \textbf{432} (2010), no.~6, 1405--1411, \href{https://arxiv.org/abs/0903.5350}{arXiv:0903.5350}.
+
+\bibitem{Quintero2026}
+B.~Quintero, Improving the leading constant in the Zarankiewicz problem, \texttt{hexagon:2612.05743v1}, 22 December 2026.
+
+\bibitem{Radziszowski2026}
+S.~P.~Radziszowski, Small Ramsey numbers, \emph{Electron. J. Combin.}, Dynamic Survey DS1, rev.~18, 24 April 2026.
+
+\bibitem{TangZhao2026}
+Y.~Tang and Y.~Zhao, Tripartite Zarankiewicz numbers and norm graphs, \href{https://arxiv.org/abs/2608.11554}{arXiv:2608.11554}, 2026.
+\end{thebibliography}
+
+\end{document}
