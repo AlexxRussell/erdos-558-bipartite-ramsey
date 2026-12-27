@@ -2,6 +2,9 @@
 
 **Alexander J. D. Russell** · [ORCID 0009-0005-1759-4460](https://orcid.org/0009-0005-1759-4460) · Version 1.0.0
 
+- **Part I ($K_{2,t}$) Zenodo DOI:** [10.5281/zenodo.25671469](https://doi.org/10.5281/zenodo.25671469)
+- **Part II ($K_{3,t}$) Zenodo DOI:** [10.5281/zenodo.25671471](https://doi.org/10.5281/zenodo.25671471)
+
 [Part I: $K_{2,t}$ (PDF)](paper/erdos558_part1_k2t.pdf) · [Part I LaTeX](paper/erdos558_part1_k2t.tex) · [Part II: $K_{3,t}$ (PDF)](paper/erdos558_part2_k3t.pdf) · [Part II LaTeX](paper/erdos558_part2_k3t.tex) · [Part I metadata](ZENODO_METADATA_PART1.json) · [Part II metadata](ZENODO_METADATA_PART2.json)
 
 ## Overview and Honest Scope
