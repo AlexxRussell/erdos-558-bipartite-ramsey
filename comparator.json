@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos558Completion.erdos558_completion_sInf",
+    "Erdos558Main.erdos558_theorem_a2_sInf",
+    "Erdos558TwoThirds.erdos558_twothirds_sInf",
+    "Erdos558TwoThirds.erdos558_twothirds_sInf_cuberoot",
+    "Erdos558K3t.erdos558_k3t_sInf",
+    "Erdos558K3t.erdos558_k33_sInf"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

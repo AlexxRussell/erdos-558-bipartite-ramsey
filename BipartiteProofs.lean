@@ -1,0 +1,6 @@
+module
+
+public import BipartiteProofs.MainCompletion
+public import BipartiteProofs.MainK3t
+public import BipartiteProofs.MainTheoremA2
+public import BipartiteProofs.MainTwoThirds

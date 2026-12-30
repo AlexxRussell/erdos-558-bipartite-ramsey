@@ -1,0 +1,223 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+
+project:
+  name: Upper bounds for multicolour Ramsey numbers of K(2,t) and K(3,t)
+  description: For k colours, the Ramsey number of a graph is the least m such that every k-colouring
+    of the edges of the complete graph on m vertices contains a monochromatic copy of the graph.
+    These theorems bound it from above for the complete bipartite graphs K(2,t) and K(3,t). For
+    K(2,t) with t ≥ 3 and k ≥ 2, the value (t-1)k² + k + 1 is lowered by ⌊√(k/(16(t-1)))⌋. When
+    t ≥ 4 and k are even it is lowered by ⌊(k²/(9(t-1)))^(1/3)⌋, and also by a square-root term
+    that applies to every even k. For K(3,t) with t ≥ 3 and k ≥ 2 the bound is (t-2)k³ + 3k² +
+    1, with a sharper explicit form, and for K(3,3) with k ≥ 3 it is k³ + 3k².
+  authors:
+    - Alexander J. D. Russell
+  responsible_maintainers:
+    - Alexander J. D. Russell
+  license: MIT
+
+classification:
+  arxiv:
+    - math.CO
+  msc2020:
+    - 05D10
+    - 05C55
+    - 05C35
+
+sources:
+  - title: 'Sublinear Improvements Beyond sqrt(k) for Multicolor K_{2,t} Ramsey Numbers (Erdos
+      Problem #558, Part I)'
+    authors:
+      - Alexander J. D. Russell
+    id: https://doi.org/10.5281/zenodo.25671469
+    location: v1.0.0, Theorems on the explicit uniform cube-root bound, the small even-k companion
+      and the explicit all-parity vertex completion
+    type: paper
+    relationship: formalizes
+    author_endorsement: participated
+    note: Six explicit finite upper bounds, four for K(2,t) and two for K(3,t). Each theorem also
+      proves that the set of forcing orders has a least element, so its infimum is the Ramsey
+      number. The remaining theorems of the two papers are not formalized here.
+  - title: 'Second-Order Upper Bounds and Norm-Color Obstructions for Multicolor K_{3,t} Ramsey
+      Numbers (Erdos Problem #558, Part II)'
+    authors:
+      - Alexander J. D. Russell
+    id: https://doi.org/10.5281/zenodo.25671471
+    location: v1.0.0, Theorem on the explicit finite bound for K(3,t)
+    type: paper
+    relationship: formalizes
+    author_endorsement: participated
+    note: Six explicit finite upper bounds, four for K(2,t) and two for K(3,t). Each theorem also
+      proves that the set of forcing orders has a least element, so its infimum is the Ramsey
+      number. The remaining theorems of the two papers are not formalized here.
+  - title: Erdős Problem 558
+    authors:
+      - Thomas F. Bloom
+    id: https://www.erdosproblems.com/558
+    location: Problem statement
+    type: other
+    relationship: background
+    note: The general question, which these bounds do not settle.
+  - title: On multicolor Ramsey numbers for complete bipartite graphs
+    authors:
+      - F. R. K. Chung
+      - R. L. Graham
+    id: https://doi.org/10.1016/0095-8956(75)90043-X
+    location: Journal of Combinatorial Theory, Series B 18 (1975), pages 164 to 169
+    type: paper
+    relationship: background
+    note: The earlier bound (t-1)k² + k + 2 for K(2,t).
+  - title: A contribution to the Zarankiewicz problem
+    authors:
+      - Vladimir Nikiforov
+    id: https://arxiv.org/abs/0903.5350
+    location: Linear Algebra and its Applications 432 (2010), pages 1405 to 1411
+    type: paper
+    relationship: background
+    note: The extremal bound behind the earlier second-order term for K(3,t).
+
+related_formalizations:
+  - id: https://github.com/AlexxRussell/erdos-558-bipartite-ramsey/tree/65892d420d1f8666f24e0594f3e7605de24200f1
+    relationship: builds-on
+    note: The four published suites, with their three identical copies of the shared core kept
+      once. The signature checks are replaced by Challenge.lean.
+  - id: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/558.lean
+    relationship: independent
+    note: Statement of the general problem. The Ramsey number is written there with the same least-element
+      predicate.
+  - id: https://github.com/theslyprofessor/erdos558-k2t-lean4
+    relationship: independent
+    note: A formal proof of the bound (t-1)k² + k + 1 for K(2,t).
+
+status:
+  scope: Six explicit finite upper bounds, four for K(2,t) and two for K(3,t). Each theorem also
+    proves that the set of forcing orders has a least element, so its infimum is the Ramsey number.
+    The remaining theorems of the two papers are not formalized here.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: Erdos558Completion.erdos558_completion_sInf
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      literature_dependencies: []
+    - declaration: Erdos558Main.erdos558_theorem_a2_sInf
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      literature_dependencies: []
+    - declaration: Erdos558TwoThirds.erdos558_twothirds_sInf
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      literature_dependencies: []
+    - declaration: Erdos558TwoThirds.erdos558_twothirds_sInf_cuberoot
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      literature_dependencies: []
+    - declaration: Erdos558K3t.erdos558_k3t_sInf
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      literature_dependencies: []
+    - declaration: Erdos558K3t.erdos558_k33_sInf
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: agent
+      models:
+        - OpenAI GPT-6.3-Astra
+        - Anthropic Claude Opus
+        - Google Gemini
+      tool_setup: Proof search, computation, drafting and Lean formalization of the original results.
+    - method: agent
+      models:
+        - Anthropic Fable
+      tool_setup: Automated review of the original arguments.
+    - method: agent
+      models:
+        - Anthropic Claude Opus 5.6
+      tool_setup: Lean 4.37.1 module migration, Mathlib compatibility, selection and wording of
+        the Challenge statements, drafting of the documentation and build checks.
+  notes: Alexander J. D. Russell directed the work and takes responsibility for the mathematics
+    and formalization. The source archive records the original verification.
+
+fidelity:
+  divergences: The all-parity improvement of order k^(4/7), the asymptotic constants, the bounds
+    for C4, the small cases for K(2,3), K(2,4) and K(2,5), the uniform degree cap, the Zarankiewicz
+    corollary, the extra linear saving and the norm-colour obstructions of the papers are not
+    among the targets. Erdős Problem 558, which asks for the value for all s and t, remains open.
+    Subtraction and division are those of natural numbers.
+
+review:
+  status: agent-reviewed
+  notes: During the port the statements were compared with the published release and papers with
+    automated assistance. The Solution is built independently of the Challenge. No external human
+    peer review of this port is claimed.
+
+alignment:
+  statements:
+    - source: Part I, explicit all-parity vertex completion
+      lean: Erdos558Completion.erdos558_completion_sInf
+      module: Solution
+      status: proved
+      note: The saving ⌊√(k/(16(t-1)))⌋ for all t ≥ 3 and k ≥ 2. The nested floors agree with
+        the floor of the real square root.
+    - source: Part I, zero-exception small even-k companion
+      lean: Erdos558Main.erdos558_theorem_a2_sInf
+      module: Solution
+      status: proved
+      note: The square-root saving for all even t ≥ 4 and even k ≥ 2.
+    - source: Part I, explicit uniform cube-root bound
+      lean: Erdos558TwoThirds.erdos558_twothirds_sInf
+      module: Solution
+      status: proved
+      note: Every saving r with 9(t-1)r³ ≤ k² for even t ≥ 4 and even k ≥ 2.
+    - source: Part I, explicit uniform cube-root bound
+      lean: Erdos558TwoThirds.erdos558_twothirds_sInf_cuberoot
+      module: Solution
+      status: proved
+      note: The closed form with an integer cube root.
+    - source: Part II, explicit finite bound
+      lean: Erdos558K3t.erdos558_k3t_sInf
+      module: Solution
+      status: proved
+      note: The bound 2 + ⌊k²ρ + k⌋ and the consequence (t-2)k³ + 3k² + 1.
+    - source: Part II, explicit finite bound
+      lean: Erdos558K3t.erdos558_k33_sInf
+      module: Solution
+      status: proved
+      note: The case K(3,3), k ≥ 3, with bound k³ + 3k².
